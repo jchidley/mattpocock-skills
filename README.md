@@ -210,6 +210,10 @@ Software engineering fundamentals matter more than ever. These skills are my bes
 
 All skills in this fork default to **user-invoked**. In Pi, explicitly start an enabled skill with `/skill:<name>`; it is not advertised for automatic model selection. Model invocation is an individual opt-in: set `disable-model-invocation: false` in that skill's frontmatter and keep its Codex policy aligned. See [the invocation policy](./.agents/invocation.md). Explicitly starting a workflow can load its supporting instructions within that task; this flag controls discovery, not filesystem access.
 
+### Maintaining this personal fork
+
+Ask your coding agent: **“Update this fork from upstream and keep my customizations.”** The agent handles staging, review, checks, and local integration, stopping only for a genuine decision or approval boundary. You do not need to memorize the commands. The [fork maintenance guide](./.agents/fork-maintenance.md) holds the implementation procedure and customization owners. Local `main` fast-forwards from upstream; the personal patch series on `pi` is rebased onto it. Pushing remains a separate request. Installed Pi activation checks and repository structural checks still apply; Claude runtime validation is not required for this Pi-only fork.
+
 ### Personal adoption records
 
 The [wait-what adoption record](./.agents/adoption/wait-what.md) explains this fork's personal revision, its evidence, and the behavioral qualification still outstanding. The skill implementation and its supporting references are tracked in this fork; private research transcripts are not.

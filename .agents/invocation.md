@@ -1,6 +1,6 @@
 # User-invoked by default
 
-This is the shared invocation policy for this personal fork.
+This is the shared invocation policy for this personal fork. See [fork maintenance](./fork-maintenance.md) for customization ownership, checks, and staged upstream updates.
 
 Every skill in this fork defaults to user-invoked. Model invocation is a deliberate, per-skill promotion, not a consequence of installing a collection.
 

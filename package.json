@@ -2,6 +2,12 @@
   "name": "mattpocock-skills",
   "version": "1.3.1",
   "private": true,
+  "pi": {
+    "skills": ["./skills"],
+    "extensions": [],
+    "prompts": [],
+    "themes": []
+  },
   "description": "Matt Pocock's agent skills for real engineering",
   "repository": {
     "type": "git",
@@ -11,22 +17,17 @@
   "scripts": {
     "changeset": "changeset",
     "version": "changeset version && node scripts/sync-plugin-version.mjs",
+    "check": "npm run check:customizations && npm run check-plugin-version && npm run check:no-em-dashes && npm run check:wait-what",
+    "check:customizations": "node scripts/check-customizations.mjs",
+    "test": "node --test scripts/*.test.mjs",
+    "update:upstream": "node scripts/update-upstream.mjs",
+    "check:wait-what": "node scripts/check-wait-what.mjs",
     "check-plugin-version": "node scripts/sync-plugin-version.mjs --check",
-    "check": "npm run check-plugin-version && npm run check:no-em-dashes && npm run check:wait-what",
-    "check:no-em-dashes": "node scripts/check-no-em-dashes.mjs",
-    "check:wait-what": "node scripts/check-wait-what.mjs"
+    "check:no-em-dashes": "node scripts/check-no-em-dashes.mjs"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^0.7.0",
     "@changesets/cli": "^2.30.0"
   },
-  "packageManager": "npm@10.9.4",
-  "pi": {
-    "skills": [
-      "./skills"
-    ],
-    "extensions": [],
-    "prompts": [],
-    "themes": []
-  }
+  "packageManager": "npm@10.9.4"
 }
