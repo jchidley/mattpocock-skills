@@ -1,3 +1,5 @@
+> **Fork policy:** Explicitly invoke `/skill:grilling` in Pi. Automatic-invocation statements below describe upstream, not this fork. See the [shared invocation policy](https://github.com/jchidley/mattpocock-skills/blob/pi/.agents/invocation.md).
+
 ## What it does
 
 `grilling` is the interview loop that stress-tests a plan, a decision, or an idea before anyone acts on it. It maps the subject as a **design tree**: every decision branches into the decisions that hang off it, and interviews you branch by branch until no assumption stays unstated.

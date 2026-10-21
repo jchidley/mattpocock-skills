@@ -1,3 +1,5 @@
+> **Fork policy:** Explicitly invoke `/skill:wizard` in Pi. Automatic-invocation statements below describe upstream, not this fork. See the [shared invocation policy](https://github.com/jchidley/mattpocock-skills/blob/pi/.agents/invocation.md).
+
 ## What it does
 
 `wizard` generates an interactive bash script that walks a human, step by step, through a manual procedure: wiring up third-party services, running a one-off migration, moving a project from state A to state B. It opens each URL, says what to click and copy, captures what comes back, and writes it into `.env` files and GitHub Actions secrets.

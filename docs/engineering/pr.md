@@ -1,3 +1,5 @@
+> **Fork policy:** Explicitly invoke `/skill:pr` in Pi. Automatic-invocation statements below describe upstream, not this fork. See the [shared invocation policy](https://github.com/jchidley/mattpocock-skills/blob/pi/.agents/invocation.md).
+
 ## What it does
 
 `pr` defines the shape of a pull request body: a **Summary** that shows the change, **Evidence** that it works, and a **Merge Danger** call on how risky it is to land. It is a format reference, not a workflow. It does not push a branch, open the PR, or decide what goes into it. It tells the [agent](https://www.aihero.dev/ai-coding-dictionary/agent) what the body should look like when it writes one.

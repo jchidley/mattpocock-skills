@@ -1,5 +1,6 @@
 ---
 name: pr
+disable-model-invocation: true
 description: "Use when writing a PR body."
 metadata:
   credits:

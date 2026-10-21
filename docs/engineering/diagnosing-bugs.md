@@ -1,3 +1,5 @@
+> **Fork policy:** Explicitly invoke `/skill:diagnosing-bugs` in Pi. Automatic-invocation statements below describe upstream, not this fork. See the [shared invocation policy](https://github.com/jchidley/mattpocock-skills/blob/pi/.agents/invocation.md).
+
 ## What it does
 
 `diagnosing-bugs` runs a six-phase diagnosis on a hard bug or a performance regression: build a repro, minimise it, rank hypotheses, instrument, fix with a regression test, clean up.

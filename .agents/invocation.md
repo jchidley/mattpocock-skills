@@ -1,26 +1,30 @@
-# Model-invoked vs user-invoked
+# User-invoked by default
 
-Every `SKILL.md` in this repo is a skill. The one axis that splits them is **invocation**, who can reach it:
+This is the shared invocation policy for this personal fork.
 
-- **User-invoked**: reachable **only by the human typing its name**. Set `disable-model-invocation: true` in the frontmatter (Claude Code) and `policy.allow_implicit_invocation: false` in `agents/openai.yaml` (Codex). The `description` is **human-facing**: a one-line summary read by a person browsing slash-commands. Strip trigger lists ("Use when the user says…").
-- **Model-invoked**: reachable by **model or user**. The default: omit `disable-model-invocation` and the `policy` block from `agents/openai.yaml`. The `description` is **model-facing** and keeps rich trigger phrasing ("Use when the user wants…, mentions…, asks for…") so auto-invocation fires. The test for whether a skill should stay model-invoked: _could the model usefully reach for this autonomously?_ (Reuse is the reason to extract a skill, not the test.)
+Every skill in this fork defaults to user-invoked. Model invocation is a deliberate, per-skill promotion, not a consequence of installing a collection.
 
-Each harness excludes a user-invoked skill from the model's reach in its own way, so nothing but the human can fire it: no other skill can. A user-invoked skill may invoke model-invoked skills, but it can never reach another user-invoked skill.
+## Metadata
 
-Every skill also carries an `agents/openai.yaml` beside its `SKILL.md`. It holds Codex UI metadata: `interface.display_name` and `interface.short_description` for the skill picker, and, for user-invoked skills, the `policy.allow_implicit_invocation: false` that pairs with `disable-model-invocation`. Keep the two in sync: a skill is user-invoked in both harnesses or neither.
+- User-invoked: `disable-model-invocation: true` in `SKILL.md`, paired with `policy.allow_implicit_invocation: false` in `agents/openai.yaml`.
+- Model-invoked, only after explicit owner selection: `disable-model-invocation: false`, paired with `policy.allow_implicit_invocation: true`. In Pi, also select the skill and add `matt/<name>` to the explicit model-invocation allowlist in the scope's adoption decision lock. Omission of a flag is not an adoption decision.
 
-Bucket `README.md`s and the top-level `README.md` group entries into **User-invoked** and **Model-invoked**.
+Keep both files aligned. Preserve descriptions so a later promotion can restore useful routing without reconstructing the skill. Bucket READMEs and the top-level README must reflect the actual classification. Human docs inherited from upstream identify fork-specific invocation differences with a short notice linking here, rather than repeated rewrites of upstream invocation paragraphs. The notice takes precedence over upstream automatic-invocation statements. The checked baseline is user-only; a deliberate promotion must also update the checker and the adoption decision, not bypass a failed check.
 
-## Dependencies between them
+## Pi behavior
 
-Dependencies are expressed as an explicit instruction to **call the Skill tool** with the named skill (`Call the Skill tool with "grilling"`), not deep `../other-skill/FILE.md` cross-references, and not a bare `/skill`-style mention left for the model to interpret. Naming the tool is what gets it fired: most harnesses expose skill invocation as a tool the model calls, and spelling that out gets a higher hit rate than dropping a `/name` into prose and hoping it's read as a command. Dropping the leading `/` also keeps this harness-neutral rather than less: a skill name on its own carries no assumption about which harness's trigger syntax it belongs to. Shared reference docs live inside the skill that owns them; other skills reach that material by calling the Skill tool with it, not by linking across folders.
+Use `/skill:<declared-name>` to explicitly invoke an enabled skill. Pi still discovers user-invoked skills and provides their commands, but excludes them from its model-advertised skill list. Neither kind loads its full instructions permanently into context.
 
-This is about **operative** instructions: a skill's own steps telling the agent to go run another skill right now. Router prose that just names skills for a human to pick from (`ask-matt`, bucket `README.md`s) isn't invoking anything, so it keeps `/skill`-style names as plain labels.
+Package selection and invocation are separate decisions. A skill not selected by personal or trusted project package settings is not enabled merely because it exists in this checkout. Routers must check the package selection, not treat the model-advertised list as exhaustive.
 
-The Skill tool takes one skill per call. A step that needs two skills is two calls, not one call with two names: say so (`Call the Skill tool twice, for "grilling" and "domain-modeling"`), not "call it with X and Y," which reads as a single call taking both.
+The invocation flag is not a filesystem security boundary. An explicitly started workflow may read the supporting instructions its steps require within the authorized task. This does not make those helpers independently available for automatic discovery and does not authorize unrelated work. A router recommendation alone never starts the recommended workflow.
 
-This whole convention only holds when the named skill is **model-invoked**. A user-invoked skill can never be reached this way, full stop: per the invariant above, no other skill can call it, including by naming it to the Skill tool. When a step's precondition is a user-invoked skill (e.g. `setup-matt-pocock-skills`), phrase it as an instruction for the human to act on: "tell the user to run `/setup-matt-pocock-skills`", never as a Skill tool call.
+Mandatory authority and safety rules remain active independently of optional collections. Optional startup routing must recommend rather than start workflows. Essential machine supporting mechanisms are not optional workflow entry.
 
-## Passive vs active domain work
+## Supporting instructions and tools
 
-Merely _reading_ `GLOSSARY.md` for vocabulary is a one-line prose pointer, not the `domain-modeling` skill. Only the active build/sharpen discipline (challenge terms, edge-case scenarios, write ADRs, update `GLOSSARY.md` inline) is `domain-modeling`.
+In Pi, read declared supporting files with the available file tools. This collection's `skill-adoption.json` records supporting instruction dependencies; it does not select skills or qualify their behavior. Use `node ~/.pi/agent/lib/skill-adoption.mjs check` to validate the installed target and scope before deliberate activation. Do not invent a Skill tool. In another harness, use its documented invocation API only when actually available. Resolve paths from the collection or owning skill, not from an assumed current directory.
+
+A workflow that needs a separately authorized action must stop at that boundary. Explicit skill invocation never grants permission for external writes, destructive operations, or privilege elevation beyond the user's actual authorization.
+
+Merely reading `GLOSSARY.md` for vocabulary is a prose pointer, not an instruction to start domain-modeling. Active domain work remains within the scope of an explicitly requested task.

@@ -1,3 +1,5 @@
+> **Fork policy:** Explicitly invoke `/skill:writing-for-agents` in Pi. Automatic-invocation statements below describe upstream, not this fork. See the [shared invocation policy](https://github.com/jchidley/mattpocock-skills/blob/pi/.agents/invocation.md).
+
 ## What it does
 
 `writing-for-agents` is the reference for writing agent-facing documents: a skill, an `AGENTS.md` or `CLAUDE.md`, a [spec](https://www.aihero.dev/ai-coding-dictionary/spec), a runtime prompt, a README, any doc an [agent](https://www.aihero.dev/ai-coding-dictionary/agent) reads. The format differs, but the writing does not. The same levers make each one predictable, so the agent follows the same *process* on every run (not necessarily to the same output).

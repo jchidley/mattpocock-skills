@@ -1,0 +1,13 @@
+# Explicit Pi adoption boundary
+
+Owner: Jack. Starting source: `3a358dab94ba91dd5684b104790b366359fded2e`, local `pi` branch. Purpose: keep this adaptation separate from the owner's agent-skills library and pstack fork, while personal/trusted project Pi configuration chooses active capabilities.
+
+Personal selection retains 26 exact directories, including ask-matt. All 37 collection skills remain user-only by default; the personal model-invocation allowlist starts empty. Collection presence, enabled selection and qualification are different states. No workflow is qualified for the current model/runtime target by this migration.
+
+`skill-adoption.json` declares supporting instruction reads/files and qualification limits. Starting a workflow permits those reads within the requested task, not an independent workflow, broader scope or separately controlled actions. A router recommends a final native invocation or no skill needed, checks actual selection and prerequisites, and stops. Tracker, tools/models and external-write prerequisites still apply; no Skill tool or foreign harness command is invented.
+
+Installed Pi 1.0.3 isolated CLI command discovery verifies ask-matt availability under exact selection; shared structural checks verify flags, collisions, dependencies and selection. These checks do not establish model behavior or full imported-workflow compatibility. Existing wait-what references, checker and sanitized adoption rationale remain unchanged. No personal profile expansion, paid evaluation, push or hardware operation occurred.
+
+Use `node ~/.pi/agent/lib/skill-adoption.mjs check` before deliberate activation. Prepare updates outside the live checkout, compare with the last qualified configuration, inspect changed source/dependencies/side effects, and explicitly select any addition or model-invocation promotion. Keep SKILL and agents/openai.yaml flags aligned. An after-live check is a warning, not an activation gate.
+
+Debt owner: Jack. Missing prerequisite for router/wait-what qualification: explicit model + runtime/extensions + instruction hashes + tools + task environment, approved fixtures/payload/cost budget. Exit: independently reviewed behavior and value evidence against direct-task/previous-workflow baselines, stored in this adoption owner and qualification metadata. Requalify affected behavior after target/source changes or new failures; retain stable safeguards. The coordinator record and prepared cases live in the separate agent-skills repository's `docs/reference/explicit-skill-adoption.md` and `evaluations/skill-adoption-cases.json`. Raw private histories remain outside repositories. Commits remain local, not pushed.
