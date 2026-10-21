@@ -1,12 +1,14 @@
 ---
 name: diagnosing-bugs
-description: Diagnosis loop for hard bugs and performance regressions. Use when the user says "diagnose"/"debug this", or reports something broken/throwing/failing/slow.
 disable-model-invocation: true
+description: Diagnosis loop for nontrivial software bugs, flaky behavior, and performance regressions. Use for explicit software diagnosis/debug requests, or when a software symptom is broken, throwing, failing, or slow. Routine documented config, install, or Git issues need direct checks; physical mechanical failures need domain evidence and safety judgment instead.
 ---
 
 # Diagnosing Bugs
 
-A discipline for hard bugs. Skip phases only when explicitly justified.
+A discipline for hard software bugs. Skip phases only when explicitly justified.
+
+Use this for unknown software root causes that warrant a red-capable loop. For routine documented configuration, installation, or Git issues, run the direct checks first. For physical mechanical failures, gather domain evidence and apply safety judgment instead of software diagnosis phase gates.
 
 When exploring the codebase, read `GLOSSARY.md` (if it exists) to get a clear mental model of the relevant modules, and check ADRs in the area you're touching.
 
