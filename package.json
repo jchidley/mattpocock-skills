@@ -12,8 +12,9 @@
     "changeset": "changeset",
     "version": "changeset version && node scripts/sync-plugin-version.mjs",
     "check-plugin-version": "node scripts/sync-plugin-version.mjs --check",
-    "check": "npm run check-plugin-version && npm run check:no-em-dashes",
-    "check:no-em-dashes": "node scripts/check-no-em-dashes.mjs"
+    "check": "npm run check-plugin-version && npm run check:no-em-dashes && npm run check:wait-what",
+    "check:no-em-dashes": "node scripts/check-no-em-dashes.mjs",
+    "check:wait-what": "node scripts/check-wait-what.mjs"
   },
   "devDependencies": {
     "@changesets/changelog-github": "^0.7.0",
